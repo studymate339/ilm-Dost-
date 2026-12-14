@@ -1,70 +1,263 @@
-const paperBase = "https://bisegujranwala.pk/wp-content/uploads/2026/10/";
 
-const papers = [
-  // ENGLISH
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"english",title:"English 2022",file:paperBase+"past-paper-2022-class-11-english.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2023",subject:"english",title:"English 2023",file:paperBase+"past-paper-2023-class-11-english.pdf"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2024",subject:"english",title:"English 2024",file:paperBase+"past-paper-2024-class-11-english.pdf"},
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Mate - Past Papers</title>
 
-  // URDU
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"urdu",title:"Urdu 2022",file:paperBase+"past-paper-2022-class-11-urdu.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2023",subject:"urdu",title:"Urdu 2023",file:paperBase+"past-paper-2023-class-11-urdu.pdf"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2024",subject:"urdu",title:"Urdu 2024",file:paperBase+"past-paper-2024-class-11-urdu.pdf"},
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-  // ISLAMIAT
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"islamiat",title:"Islamiat 2022",file:paperBase+"past-paper-2022-class-11-islamic-education.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2023",subject:"islamiat",title:"Islamiat 2023",file:paperBase+"past-paper-2023-class-11-islamiat.pdf"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2024",subject:"islamiat",title:"Islamiat 2024",file:paperBase+"past-paper-2024-class-11-islamiat.pdf"},
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6fb;
+  color: #202b45;
+  padding: 25px;
+}
 
-  // MATHEMATICS
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2021",subject:"mathematics",title:"Mathematics 2021",file:paperBase+"past-paper-2021-class-11-mathematics-scaled.jpg"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2023",subject:"mathematics",title:"Mathematics 2023",file:paperBase+"past-paper-2023-class-11-mathematics.pdf"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2024",subject:"mathematics",title:"Mathematics 2024",file:paperBase+"past-paper-2024-class-11-mathematics.pdf"},
+.container {
+  max-width: 1100px;
+  margin: auto;
+}
 
-  // PHYSICS
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2021",subject:"physics",title:"Physics 2021",file:paperBase+"past-paper-2021-class-11-physics-scaled.jpg"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"physics",title:"Physics 2022",file:paperBase+"past-paper-2022-class-11-physics.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2023",subject:"physics",title:"Physics 2023",file:paperBase+"past-paper-2023-class-11-physics.pdf"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2024",subject:"physics",title:"Physics 2024",file:paperBase+"past-paper-2024-class-11-physics.pdf"},
+header {
+  text-align: center;
+  margin-bottom: 30px;
+}
 
-  // CHEMISTRY
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2021",subject:"chemistry",title:"Chemistry 2021",file:paperBase+"past-paper-2021-class-11-chemistry-scaled.jpg"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"chemistry",title:"Chemistry 2022",file:paperBase+"past-paper-2022-class-11-chemistry.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2023",subject:"chemistry",title:"Chemistry 2023",file:paperBase+"past-paper-2023-class-11-chemistry.pdf"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2024",subject:"chemistry",title:"Chemistry 2024",file:paperBase+"past-paper-2024-class-11-chemistry.pdf"},
+header h1 {
+  color: #2457d6;
+  font-size: 30px;
+}
 
-  // BIOLOGY
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2021",subject:"biology",title:"Biology 2021",file:paperBase+"past-paper-2021-class-11-biology.jpg"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"biology",title:"Biology 2022",file:paperBase+"past-paper-2022-class-11-biology.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2023",subject:"biology",title:"Biology 2023",file:paperBase+"past-paper-2023-class-11-biology.pdf"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2024",subject:"biology",title:"Biology 2024",file:paperBase+"past-paper-2024-class-11-biology.pdf"},
+header p {
+  color: #68738a;
+  margin-top: 8px;
+}
 
-  // COMPUTER SCIENCE
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2021",subject:"computer",title:"Computer Science 2021",file:paperBase+"past-paper-2021-class-11-computer-science.jpg"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"computer",title:"Computer Science 2022",file:paperBase+"past-paper-2022-class-11-computer-science.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2023",subject:"computer",title:"Computer Science 2023",file:paperBase+"past-paper-2023-class-11-computer-science.pdf"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2024",subject:"computer",title:"Computer Science 2024",file:paperBase+"past-paper-2024-class-11-computer-science.pdf"},
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+  margin-bottom: 25px;
+}
 
-  // STATISTICS
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2021",subject:"statistics",title:"Statistics 2021",file:paperBase+"past-paper-2021-class-11-statistics-scaled.jpg"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"statistics",title:"Statistics 2022",file:paperBase+"past-paper-2022-class-11-statistics.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2023",subject:"statistics",title:"Statistics 2023",file:paperBase+"past-paper-2023-class-11-statistics.pdf"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2024",subject:"statistics",title:"Statistics 2024",file:paperBase+"past-paper-2024-class-11-statistics.pdf"},
+select, input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #dce2ee;
+  border-radius: 9px;
+  background: white;
+  font-size: 15px;
+}
 
-  // TARJUMA-TUL-QURAN
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2023",subject:"tarjuma-tul-quran",title:"Tarjuma-tul-Quran 2023",file:paperBase+"past-paper-2023-class-11-tarjuma-tul-quran.pdf"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2024",subject:"tarjuma-tul-quran",title:"Tarjuma-tul-Quran 2024",file:paperBase+"past-paper-2024-class-11-tarjuma-tul-quran.pdf"},
+.stats {
+  margin-bottom: 18px;
+  color: #596781;
+}
 
-  // COMMERCE AND ARTS ELECTIVES
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"business-mathematics",title:"Business Mathematics 2022",file:paperBase+"past-paper-2022-class-11-business-mathematics.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"civics",title:"Civics 2022",file:paperBase+"past-paper-2022-class-11-civics.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"economics",title:"Economics 2022",file:paperBase+"past-paper-2022-class-11-economics.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"education",title:"Education 2022",file:paperBase+"past-paper-2022-class-11-education.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"health-physical-education",title:"Health & Physical Education 2022",file:paperBase+"past-paper-2022-class-11-health-and-physical-education.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"history-of-islam",title:"History of Islam 2022",file:paperBase+"past-paper-2022-class-11-history-of-islam.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"history-of-pakistan",title:"History of Pakistan 2022",file:paperBase+"past-paper-2022-class-11-history-of-pakistan.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"home-economics",title:"Home Economics 2022",file:paperBase+"past-paper-2022-class-11-home-economics.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"islamic-studies-elective",title:"Islamic Studies Elective 2022",file:paperBase+"past-paper-2022-class-11-islamic-studies-elective.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"accounting",title:"Principles of Accounting 2022",file:paperBase+"past-paper-2022-class-11-principles-of-accounting.png"},
-  {level:"intermediate",className:"11",board:"gujranwala",year:"2022",subject:"sociology",title:"Sociology 2022",file:paperBase+"past-paper-2022-class-11-sociology.png"}
-];
+.paper-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 17px;
+}
+
+.paper-card {
+  background: white;
+  padding: 20px;
+  border-radius: 13px;
+  box-shadow: 0 3px 12px #0000000b;
+  border: 1px solid #e8ecf4;
+}
+
+.paper-card h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+  color: #253c72;
+}
+
+.info {
+  font-size: 13px;
+  color: #758097;
+  margin-bottom: 17px;
+  line-height: 1.8;
+}
+
+.actions {
+  display: flex;
+  gap: 9px;
+}
+
+.actions a {
+  text-decoration: none;
+  text-align: center;
+  padding: 10px;
+  border-radius: 7px;
+  font-size: 13px;
+  flex: 1;
+  font-weight: bold;
+}
+
+.view {
+  background: #eaf0ff;
+  color: #2457d6;
+}
+
+.download {
+  background: #2457d6;
+  color: white;
+}
+
+.empty {
+  text-align: center;
+  padding: 40px;
+  color: #8992a5;
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+  <h1>Study Mate</h1>
+  <p>Class 11 - Gujranwala Board Past Papers</p>
+</header>
+
+<div class="filters">
+
+  <select id="classFilter">
+    <option value="11">Class 11</option>
+  </select>
+
+  <select id="subjectFilter">
+    <option value="">All Subjects</option>
+  </select>
+
+  <select id="yearFilter">
+    <option value="">All Years</option>
+  </select>
+
+  <input
+    type="text"
+    id="search"
+    placeholder="Search subject..."
+  >
+
+</div>
+
+<div class="stats">
+  Total Papers: <strong id="total">0</strong>
+</div>
+
+<div class="paper-grid" id="paperGrid"></div>
+
+<div class="empty" id="empty">
+  No papers found!
+</div>
+
+</div>
+
+<script>
+
+// Paste your complete papers array here
+// Keep your existing paperBase and papers data above this section.
+
+const grid = document.getElementById("paperGrid");
+const subjectFilter = document.getElementById("subjectFilter");
+const yearFilter = document.getElementById("yearFilter");
+const search = document.getElementById("search");
+
+const subjects = [...new Set(papers.map(p => p.subject))];
+const years = [...new Set(papers.map(p => p.year))].sort();
+
+subjects.forEach(subject => {
+  const option = document.createElement("option");
+  option.value = subject;
+  option.textContent = subject.replaceAll("-", " ");
+  subjectFilter.appendChild(option);
+});
+
+years.forEach(year => {
+  const option = document.createElement("option");
+  option.value = year;
+  option.textContent = year;
+  yearFilter.appendChild(option);
+});
+
+function renderPapers() {
+
+  const subject = subjectFilter.value;
+  const year = yearFilter.value;
+  const query = search.value.toLowerCase();
+
+  const filtered = papers.filter(p => {
+    return (
+      (!subject || p.subject === subject) &&
+      (!year || p.year === year) &&
+      p.title.toLowerCase().includes(query)
+    );
+  });
+
+  grid.innerHTML = "";
+
+  document.getElementById("total").textContent =
+    filtered.length;
+
+  document.getElementById("empty").style.display =
+    filtered.length ? "none" : "block";
+
+  filtered.forEach(paper => {
+
+    const card = document.createElement("div");
+    card.className = "paper-card";
+
+    const title = document.createElement("h3");
+    title.textContent = paper.title;
+
+    const info = document.createElement("div");
+    info.className = "info";
+    info.textContent =
+      "Class: " + paper.className +
+      " | Year: " + paper.year +
+      " | Board: " + paper.board;
+
+    const actions = document.createElement("div");
+    actions.className = "actions";
+
+    const view = document.createElement("a");
+    view.className = "view";
+    view.textContent = "View Paper";
+    view.href = paper.file;
+    view.target = "_blank";
+    view.rel = "noopener";
+
+    const download = document.createElement("a");
+    download.className = "download";
+    download.textContent = "Download";
+    download.href = paper.file;
+    download.download = "";
+
+    actions.append(view, download);
+    card.append(title, info, actions);
+    grid.appendChild(card);
+  });
+}
+
+subjectFilter.addEventListener("change", renderPapers);
+yearFilter.addEventListener("change", renderPapers);
+search.addEventListener("input", renderPapers);
+
+renderPapers();
+
+</script>
+
+</body>
+</html>
